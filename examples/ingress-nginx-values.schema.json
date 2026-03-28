@@ -1,0 +1,1995 @@
+{
+  "type": "object",
+  "properties": {
+    "global": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "object",
+          "properties": {
+            "registry": {
+              "description": "Registry host to pull images from.",
+              "type": "string",
+              "default": "registry.k8s.io"
+            }
+          }
+        }
+      }
+    },
+    "namespaceOverride": {
+      "description": "Override the deployment namespace; defaults to .Release.Namespace",
+      "type": "string",
+      "default": ""
+    },
+    "commonLabels": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "controller": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "controller"
+        },
+        "enableAnnotationValidations": {
+          "type": "boolean",
+          "default": true
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "chroot": {
+              "type": "boolean",
+              "default": false
+            },
+            "image": {
+              "type": "string",
+              "default": "ingress-nginx/controller"
+            },
+            "tag": {
+              "type": "string",
+              "default": "v1.15.1"
+            },
+            "digest": {
+              "type": "string",
+              "default": "sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1"
+            },
+            "digestChroot": {
+              "type": "string",
+              "default": "sha256:af31d00c9d82c612896b380a9003bd36843b7647b98e4588251c66325317bc72"
+            },
+            "pullPolicy": {
+              "type": "string",
+              "default": "IfNotPresent"
+            },
+            "runAsNonRoot": {
+              "type": "boolean",
+              "default": true
+            },
+            "runAsUser": {
+              "description": "This value must not be changed using the official image.",
+              "type": "integer",
+              "default": 101
+            },
+            "runAsGroup": {
+              "description": "This value must not be changed using the official image.",
+              "type": "integer",
+              "default": 82
+            },
+            "allowPrivilegeEscalation": {
+              "type": "boolean",
+              "default": false
+            },
+            "seccompProfile": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "default": "RuntimeDefault"
+                }
+              }
+            },
+            "readOnlyRootFilesystem": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "containerName": {
+          "description": "Configures the controller container name",
+          "type": "string",
+          "default": "controller"
+        },
+        "containerPort": {
+          "description": "Configures the ports that the nginx-controller listens on",
+          "type": "object",
+          "properties": {
+            "http": {
+              "type": "integer",
+              "default": 80
+            },
+            "https": {
+              "type": "integer",
+              "default": 443
+            }
+          }
+        },
+        "config": {
+          "description": "Global configuration passed to the ConfigMap consumed by the controller. Values may contain Helm templates.",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "configAnnotations": {
+          "description": "Annotations to be added to the controller config configuration configmap.",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "proxySetHeaders": {
+          "description": "Will add custom headers before sending traffic to backends according to https://github.com/kubernetes/ingress-nginx/tree/main/docs/examples/customization/custom-headers",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "addHeaders": {
+          "description": "Will add custom headers before sending response traffic to the client according to: https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#add-headers",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "dnsConfig": {
+          "description": "Optionally customize the pod dnsConfig.",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "hostAliases": {
+          "description": "Optionally customize the pod hostAliases.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "hostname": {
+          "description": "Optionally customize the pod hostname.",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "dnsPolicy": {
+          "description": "Optionally change this to ClusterFirstWithHostNet in case you have 'hostNetwork: true'.",
+          "type": "string",
+          "default": "ClusterFirst"
+        },
+        "runtimeClassName": {
+          "description": "Instruct the kubelet to use the named RuntimeClass to run the pod",
+          "type": "string",
+          "default": ""
+        },
+        "reportNodeInternalIp": {
+          "description": "Bare-metal considerations via the host network https://kubernetes.github.io/ingress-nginx/deploy/baremetal/#via-the-host-network",
+          "type": "boolean",
+          "default": false
+        },
+        "watchIngressWithoutClass": {
+          "description": "Process Ingress objects without ingressClass annotation/ingressClassName field",
+          "type": "boolean",
+          "default": false
+        },
+        "ingressClassByName": {
+          "description": "Process IngressClass per name (additionally as per spec.controller).",
+          "type": "boolean",
+          "default": false
+        },
+        "enableTopologyAwareRouting": {
+          "description": "This configuration enables Topology Aware Routing feature, used together with service annotation service.kubernetes.io/topology-mode=\"auto\"",
+          "type": "boolean",
+          "default": false
+        },
+        "disableLeaderElection": {
+          "description": "This configuration disable Nginx Controller Leader Election",
+          "type": "boolean",
+          "default": false
+        },
+        "electionTTL": {
+          "description": "Duration a leader election is valid before it's getting re-elected, e.g. `15s`, `10m` or `1h`. (Default: 30s)",
+          "type": "string",
+          "default": ""
+        },
+        "allowSnippetAnnotations": {
+          "description": "This configuration defines if Ingress Controller should allow users to set",
+          "type": "boolean",
+          "default": false
+        },
+        "hostNetwork": {
+          "description": "Required for use with CNI based kubernetes installations (such as ones set up by kubeadm),",
+          "type": "boolean",
+          "default": false
+        },
+        "hostPort": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable 'hostPort' or not",
+              "type": "boolean",
+              "default": false
+            },
+            "ports": {
+              "type": "object",
+              "properties": {
+                "http": {
+                  "description": "'hostPort' http port",
+                  "type": "integer",
+                  "default": 80
+                },
+                "https": {
+                  "description": "'hostPort' https port",
+                  "type": "integer",
+                  "default": 443
+                }
+              }
+            }
+          }
+        },
+        "networkPolicy": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable 'networkPolicy' or not",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "electionID": {
+          "description": "Election ID to use for status update, by default it uses the controller name combined with a suffix of 'leader'",
+          "type": "string",
+          "default": ""
+        },
+        "ingressClassResource": {
+          "description": "This section refers to the creation of the IngressClass resource.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "description": "Name of the IngressClass",
+              "type": "string",
+              "default": "nginx"
+            },
+            "enabled": {
+              "description": "Create the IngressClass or not",
+              "type": "boolean",
+              "default": true
+            },
+            "default": {
+              "description": "If true, Ingresses without `ingressClassName` get assigned to this IngressClass on creation.",
+              "type": "boolean",
+              "default": false
+            },
+            "annotations": {
+              "description": "Annotations to be added to the IngressClass resource.",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "controllerValue": {
+              "description": "Controller of the IngressClass. An Ingress Controller looks for IngressClasses it should reconcile by this value.",
+              "type": "string",
+              "default": "k8s.io/ingress-nginx"
+            },
+            "aliases": {
+              "description": "Aliases of this IngressClass. Creates copies with identical settings but the respective alias as name.",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "parameters": {
+              "description": "A link to a custom resource containing additional configuration for the controller.",
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "ingressClass": {
+          "type": "string",
+          "default": "nginx"
+        },
+        "podLabels": {
+          "description": "Labels to add to the pod container metadata",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "podSecurityContext": {
+          "description": "Security context for controller pods",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "sysctls": {
+          "description": "sysctls for controller pods",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "containerSecurityContext": {
+          "description": "Security context for controller containers",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "publishService": {
+          "description": "Allows customization of the source of the IP address or FQDN to report",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable 'publishService' or not",
+              "type": "boolean",
+              "default": true
+            },
+            "pathOverride": {
+              "description": "Allows overriding of the publish service to bind to",
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable 'scope' or not",
+              "type": "boolean",
+              "default": false
+            },
+            "namespace": {
+              "description": "Namespace to limit the controller to; defaults to $(POD_NAMESPACE)",
+              "type": "string",
+              "default": ""
+            },
+            "namespaceSelector": {
+              "description": "When scope.enabled == false, instead of watching all namespaces, we watching namespaces whose labels",
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        "configMapNamespace": {
+          "description": "Allows customization of the configmap / nginx-configmap namespace; defaults to $(POD_NAMESPACE)",
+          "type": "string",
+          "default": ""
+        },
+        "tcp": {
+          "type": "object",
+          "properties": {
+            "configMapNamespace": {
+              "description": "Allows customization of the tcp-services-configmap; defaults to $(POD_NAMESPACE)",
+              "type": "string",
+              "default": ""
+            },
+            "annotations": {
+              "description": "Annotations to be added to the tcp config configmap",
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "udp": {
+          "type": "object",
+          "properties": {
+            "configMapNamespace": {
+              "description": "Allows customization of the udp-services-configmap; defaults to $(POD_NAMESPACE)",
+              "type": "string",
+              "default": ""
+            },
+            "annotations": {
+              "description": "Annotations to be added to the udp config configmap",
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "maxmindLicenseKey": {
+          "description": "Maxmind license key to download GeoLite2 Databases.",
+          "type": "string",
+          "default": ""
+        },
+        "extraArgs": {
+          "description": "Additional command line arguments to pass to Ingress-Nginx Controller",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "extraEnvs": {
+          "description": "Additional environment variables to set",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "kind": {
+          "description": "Use a `DaemonSet` or `Deployment`",
+          "type": "string",
+          "default": "Deployment"
+        },
+        "annotations": {
+          "description": "Annotations to be added to the controller Deployment or DaemonSet",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "labels": {
+          "description": "Labels to be added to the controller Deployment or DaemonSet and other resources that do not have option to specify labels",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "updateStrategy": {
+          "description": "The update strategy to apply to the Deployment or DaemonSet",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "progressDeadlineSeconds": {
+          "description": "Specifies the number of seconds you want to wait for the controller deployment to progress before the system reports back that it has failed.",
+          "type": "integer",
+          "default": 0
+        },
+        "minReadySeconds": {
+          "description": "`minReadySeconds` to avoid killing pods before we are ready",
+          "type": "integer",
+          "default": 0
+        },
+        "tolerations": {
+          "description": "Node tolerations for server scheduling to nodes with taints",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "affinity": {
+          "description": "Affinity and anti-affinity rules for server scheduling to nodes",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "topologySpreadConstraints": {
+          "description": "Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "terminationGracePeriodSeconds": {
+          "description": "`terminationGracePeriodSeconds` to avoid killing pods before we are ready",
+          "type": "integer",
+          "default": 300
+        },
+        "nodeSelector": {
+          "description": "Node labels for controller pod assignment",
+          "type": "object",
+          "properties": {
+            "kubernetes.io/os": {
+              "type": "string",
+              "default": "linux"
+            }
+          }
+        },
+        "livenessProbe": {
+          "type": "object",
+          "properties": {
+            "httpGet": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "default": "/healthz"
+                },
+                "port": {
+                  "type": "integer",
+                  "default": 10254
+                },
+                "scheme": {
+                  "type": "string",
+                  "default": "HTTP"
+                }
+              }
+            },
+            "initialDelaySeconds": {
+              "type": "integer",
+              "default": 10
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "default": 10
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "default": 1
+            },
+            "successThreshold": {
+              "type": "integer",
+              "default": 1
+            },
+            "failureThreshold": {
+              "type": "integer",
+              "default": 5
+            }
+          }
+        },
+        "readinessProbe": {
+          "type": "object",
+          "properties": {
+            "httpGet": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "default": "/healthz"
+                },
+                "port": {
+                  "type": "integer",
+                  "default": 10254
+                },
+                "scheme": {
+                  "type": "string",
+                  "default": "HTTP"
+                }
+              }
+            },
+            "initialDelaySeconds": {
+              "type": "integer",
+              "default": 10
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "default": 10
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "default": 1
+            },
+            "successThreshold": {
+              "type": "integer",
+              "default": 1
+            },
+            "failureThreshold": {
+              "type": "integer",
+              "default": 3
+            }
+          }
+        },
+        "healthCheckPath": {
+          "description": "Path of the health check endpoint. All requests received on the port defined by",
+          "type": "string",
+          "default": "/healthz"
+        },
+        "healthCheckHost": {
+          "description": "Address to bind the health check endpoint.",
+          "type": "string",
+          "default": ""
+        },
+        "podAnnotations": {
+          "description": "Annotations to be added to controller pods",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "replicaCount": {
+          "type": "integer",
+          "default": 1
+        },
+        "minAvailable": {
+          "description": "Minimum available pods set in PodDisruptionBudget.",
+          "type": "integer",
+          "default": 1
+        },
+        "unhealthyPodEvictionPolicy": {
+          "description": "Maximum unavailable pods set in PodDisruptionBudget. If set, 'minAvailable' is ignored. Eviction policy for unhealthy pods guarded by PodDisruptionBudget.",
+          "type": "string",
+          "default": ""
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "requests": {
+              "type": "object",
+              "properties": {
+                "cpu": {
+                  "type": "string",
+                  "default": "100m"
+                },
+                "memory": {
+                  "type": "string",
+                  "default": "90Mi"
+                }
+              }
+            }
+          }
+        },
+        "resizePolicy": {
+          "description": "Resize policy for controller containers.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "autoscaling": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "annotations": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "minReplicas": {
+              "type": "integer",
+              "default": 1
+            },
+            "maxReplicas": {
+              "type": "integer",
+              "default": 11
+            },
+            "targetCPUUtilizationPercentage": {
+              "type": "integer",
+              "default": 50
+            },
+            "targetMemoryUtilizationPercentage": {
+              "type": "integer",
+              "default": 50
+            },
+            "behavior": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "autoscalingTemplate": {
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "keda": {
+          "type": "object",
+          "properties": {
+            "apiVersion": {
+              "type": "string",
+              "default": "keda.sh/v1alpha1"
+            },
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "minReplicas": {
+              "type": "integer",
+              "default": 1
+            },
+            "maxReplicas": {
+              "type": "integer",
+              "default": 11
+            },
+            "pollingInterval": {
+              "type": "integer",
+              "default": 30
+            },
+            "cooldownPeriod": {
+              "type": "integer",
+              "default": 300
+            },
+            "restoreToOriginalReplicaCount": {
+              "type": "boolean",
+              "default": false
+            },
+            "scaledObject": {
+              "type": "object",
+              "properties": {
+                "annotations": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "triggers": {
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "behavior": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "enableMimalloc": {
+          "type": "boolean",
+          "default": true
+        },
+        "customTemplate": {
+          "type": "object",
+          "properties": {
+            "configMapName": {
+              "type": "string",
+              "default": ""
+            },
+            "configMapKey": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        },
+        "service": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable controller services or not. This does not influence the creation of either the admission webhook or the metrics service.",
+              "type": "boolean",
+              "default": true
+            },
+            "external": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Enable the external controller service or not. Useful for internal-only deployments.",
+                  "type": "boolean",
+                  "default": true
+                },
+                "labels": {
+                  "description": "Labels to be added to the external controller service.",
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "annotations": {
+              "description": "Annotations to be added to the external controller service. See `controller.service.internal.annotations` for annotations to be added to the internal controller service.",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "labels": {
+              "description": "Labels to be added to both controller services.",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "type": {
+              "description": "Type of the external controller service.",
+              "type": "string",
+              "default": "LoadBalancer"
+            },
+            "clusterIP": {
+              "description": "Pre-defined cluster internal IP address of the external controller service. Take care of collisions with existing services.",
+              "type": "string",
+              "default": ""
+            },
+            "clusterIPs": {
+              "description": "Pre-defined cluster internal IP addresses of the external controller service. Take care of collisions with existing services.",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "externalIPs": {
+              "description": "List of node IP addresses at which the external controller service is available.",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "loadBalancerIP": {
+              "description": "Deprecated: Pre-defined IP address of the external controller service. Used by cloud providers to connect the resulting load balancer service to a pre-existing static IP.",
+              "type": "string",
+              "default": ""
+            },
+            "loadBalancerSourceRanges": {
+              "description": "Restrict access to the external controller service. Values must be CIDRs. Allows any source address by default.",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "loadBalancerClass": {
+              "description": "Load balancer class of the external controller service. Used by cloud providers to select a load balancer implementation other than the cloud provider default.",
+              "type": "string",
+              "default": ""
+            },
+            "externalTrafficPolicy": {
+              "description": "Enable node port allocation for the external controller service or not. Applies to type `LoadBalancer` only. External traffic policy of the external controller service. Set to \"Local\" to preserve source IP on providers supporting it.",
+              "type": "string",
+              "default": ""
+            },
+            "sessionAffinity": {
+              "description": "Session affinity of the external controller service. Must be either \"None\" or \"ClientIP\" if set. Defaults to \"None\".",
+              "type": "string",
+              "default": ""
+            },
+            "trafficDistribution": {
+              "description": "Specifies the health check node port (numeric port number) for the external controller service. Traffic distribution policy of the external controller service. Set to \"PreferClose\" to route traffic to endpoints that are topologically closer to the client.",
+              "type": "string",
+              "default": ""
+            },
+            "ipFamilyPolicy": {
+              "description": "Represents the dual-stack capabilities of the external controller service. Possible values are SingleStack, PreferDualStack or RequireDualStack.",
+              "type": "string",
+              "default": "SingleStack"
+            },
+            "ipFamilies": {
+              "description": "List of IP families (e.g. IPv4, IPv6) assigned to the external controller service. This field is usually assigned automatically based on cluster configuration and the `ipFamilyPolicy` field.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "default": "IPv4"
+              },
+              "default": [
+                "IPv4"
+              ]
+            },
+            "enableHttp": {
+              "description": "Enable the HTTP listener on both controller services or not.",
+              "type": "boolean",
+              "default": true
+            },
+            "enableHttps": {
+              "description": "Enable the HTTPS listener on both controller services or not.",
+              "type": "boolean",
+              "default": true
+            },
+            "ports": {
+              "type": "object",
+              "properties": {
+                "http": {
+                  "description": "Port the external HTTP listener is published with.",
+                  "type": "integer",
+                  "default": 80
+                },
+                "https": {
+                  "description": "Port the external HTTPS listener is published with.",
+                  "type": "integer",
+                  "default": 443
+                }
+              }
+            },
+            "targetPorts": {
+              "type": "object",
+              "properties": {
+                "http": {
+                  "description": "Port of the ingress controller the external HTTP listener is mapped to.",
+                  "type": "string",
+                  "default": "http"
+                },
+                "https": {
+                  "description": "Port of the ingress controller the external HTTPS listener is mapped to.",
+                  "type": "string",
+                  "default": "https"
+                }
+              }
+            },
+            "appProtocol": {
+              "description": "Declare the app protocol of the external HTTP and HTTPS listeners or not. Supersedes provider-specific annotations for declaring the backend protocol.",
+              "type": "boolean",
+              "default": true
+            },
+            "nodePorts": {
+              "type": "object",
+              "properties": {
+                "http": {
+                  "description": "Node port allocated for the external HTTP listener. If left empty, the service controller allocates one from the configured node port range.",
+                  "type": "string",
+                  "default": ""
+                },
+                "https": {
+                  "description": "Node port allocated for the external HTTPS listener. If left empty, the service controller allocates one from the configured node port range.",
+                  "type": "string",
+                  "default": ""
+                },
+                "tcp": {
+                  "description": "Node port mapping for external TCP listeners. If left empty, the service controller allocates them from the configured node port range.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "udp": {
+                  "description": "Node port mapping for external UDP listeners. If left empty, the service controller allocates them from the configured node port range.",
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "internal": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Enable the internal controller service or not. Remember to configure `controller.service.internal.annotations` when enabling this.",
+                  "type": "boolean",
+                  "default": false
+                },
+                "labels": {
+                  "description": "Labels to be added to the internal controller service.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "annotations": {
+                  "description": "Annotations to be added to the internal controller service. Mandatory for the internal controller service to be created. Varies with the cloud service.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "type": {
+                  "description": "Type of the internal controller service.",
+                  "type": "string",
+                  "default": ""
+                },
+                "clusterIP": {
+                  "description": "Pre-defined cluster internal IP address of the internal controller service. Take care of collisions with existing services.",
+                  "type": "string",
+                  "default": ""
+                },
+                "clusterIPs": {
+                  "description": "Pre-defined cluster internal IP addresses of the internal controller service. Take care of collisions with existing services.",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "externalIPs": {
+                  "description": "List of node IP addresses at which the internal controller service is available.",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "loadBalancerIP": {
+                  "description": "Deprecated: Pre-defined IP address of the internal controller service. Used by cloud providers to connect the resulting load balancer service to a pre-existing static IP.",
+                  "type": "string",
+                  "default": ""
+                },
+                "loadBalancerSourceRanges": {
+                  "description": "Restrict access to the internal controller service. Values must be CIDRs. Allows any source address by default.",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "loadBalancerClass": {
+                  "description": "Load balancer class of the internal controller service. Used by cloud providers to select a load balancer implementation other than the cloud provider default.",
+                  "type": "string",
+                  "default": ""
+                },
+                "externalTrafficPolicy": {
+                  "description": "Enable node port allocation for the internal controller service or not. Applies to type `LoadBalancer` only. External traffic policy of the internal controller service. Set to \"Local\" to preserve source IP on providers supporting it.",
+                  "type": "string",
+                  "default": ""
+                },
+                "sessionAffinity": {
+                  "description": "Session affinity of the internal controller service. Must be either \"None\" or \"ClientIP\" if set. Defaults to \"None\".",
+                  "type": "string",
+                  "default": ""
+                },
+                "trafficDistribution": {
+                  "description": "Specifies the health check node port (numeric port number) for the internal controller service. Traffic distribution policy of the internal controller service. Set to \"PreferClose\" to route traffic to endpoints that are topologically closer to the client.",
+                  "type": "string",
+                  "default": ""
+                },
+                "ipFamilyPolicy": {
+                  "description": "Represents the dual-stack capabilities of the internal controller service. Possible values are SingleStack, PreferDualStack or RequireDualStack.",
+                  "type": "string",
+                  "default": "SingleStack"
+                },
+                "ipFamilies": {
+                  "description": "List of IP families (e.g. IPv4, IPv6) assigned to the internal controller service. This field is usually assigned automatically based on cluster configuration and the `ipFamilyPolicy` field.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "default": "IPv4"
+                  },
+                  "default": [
+                    "IPv4"
+                  ]
+                },
+                "ports": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "targetPorts": {
+                  "description": "Port the internal HTTP listener is published with. Port the internal HTTPS listener is published with.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "appProtocol": {
+                  "description": "Port of the ingress controller the internal HTTP listener is mapped to. Port of the ingress controller the internal HTTPS listener is mapped to. Declare the app protocol of the internal HTTP and HTTPS listeners or not. Supersedes provider-specific annotations for declaring the backend protocol.",
+                  "type": "boolean",
+                  "default": true
+                },
+                "nodePorts": {
+                  "type": "object",
+                  "properties": {
+                    "http": {
+                      "description": "Node port allocated for the internal HTTP listener. If left empty, the service controller allocates one from the configured node port range.",
+                      "type": "string",
+                      "default": ""
+                    },
+                    "https": {
+                      "description": "Node port allocated for the internal HTTPS listener. If left empty, the service controller allocates one from the configured node port range.",
+                      "type": "string",
+                      "default": ""
+                    },
+                    "tcp": {
+                      "description": "Node port mapping for internal TCP listeners. If left empty, the service controller allocates them from the configured node port range.",
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "udp": {
+                      "description": "Node port mapping for internal UDP listeners. If left empty, the service controller allocates them from the configured node port range.",
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "shareProcessNamespace": {
+          "type": "boolean",
+          "default": false
+        },
+        "extraContainers": {
+          "description": "Additional containers to be added to the controller pod.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraVolumeMounts": {
+          "description": "Additional volumeMounts to the controller main container.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraVolumes": {
+          "description": "Additional volumes to the controller pod.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraInitContainers": {
+          "description": "Containers, which are run before the app containers are started. Values may contain Helm templates.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraModules": {
+          "description": "Modules, which are mounted into the core nginx image.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "admissionWebhooks": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "default": "admission"
+            },
+            "annotations": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "extraEnvs": {
+              "description": "Additional environment variables to set",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "failurePolicy": {
+              "description": "Admission Webhook failure policy to use",
+              "type": "string",
+              "default": "Fail"
+            },
+            "port": {
+              "type": "integer",
+              "default": 8443
+            },
+            "certificate": {
+              "type": "string",
+              "default": "/usr/local/certificates/cert"
+            },
+            "key": {
+              "type": "string",
+              "default": "/usr/local/certificates/key"
+            },
+            "namespaceSelector": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "objectSelector": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "labels": {
+              "description": "Labels to be added to admission webhooks",
+              "type": "object",
+              "additionalProperties": true
+            },
+            "service": {
+              "type": "object",
+              "properties": {
+                "annotations": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "externalIPs": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "loadBalancerSourceRanges": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "servicePort": {
+                  "type": "integer",
+                  "default": 443
+                },
+                "type": {
+                  "type": "string",
+                  "default": "ClusterIP"
+                }
+              }
+            },
+            "createSecretJob": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "create"
+                },
+                "activeDeadlineSeconds": {
+                  "description": "Deadline in seconds for the job to complete. Must be greater than 0 to enforce. If unset or 0, no deadline is enforced.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "securityContext": {
+                  "description": "Security context for secret creation containers",
+                  "type": "object",
+                  "properties": {
+                    "runAsNonRoot": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "runAsUser": {
+                      "type": "integer",
+                      "default": 65532
+                    },
+                    "runAsGroup": {
+                      "type": "integer",
+                      "default": 65532
+                    },
+                    "allowPrivilegeEscalation": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "seccompProfile": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "default": "RuntimeDefault"
+                        }
+                      }
+                    },
+                    "capabilities": {
+                      "type": "object",
+                      "properties": {
+                        "drop": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "default": "ALL"
+                          },
+                          "default": [
+                            "ALL"
+                          ]
+                        }
+                      }
+                    },
+                    "readOnlyRootFilesystem": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                },
+                "resources": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "volumeMounts": {
+                  "description": "Volume mounts for secret creation containers",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "volumes": {
+                  "description": "Volumes for secret creation pod",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                }
+              }
+            },
+            "patchWebhookJob": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "default": "patch"
+                },
+                "activeDeadlineSeconds": {
+                  "description": "Deadline in seconds for the job to complete. Must be greater than 0 to enforce. If unset or 0, no deadline is enforced.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "securityContext": {
+                  "description": "Security context for webhook patch containers",
+                  "type": "object",
+                  "properties": {
+                    "runAsNonRoot": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "runAsUser": {
+                      "type": "integer",
+                      "default": 65532
+                    },
+                    "runAsGroup": {
+                      "type": "integer",
+                      "default": 65532
+                    },
+                    "allowPrivilegeEscalation": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "seccompProfile": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "default": "RuntimeDefault"
+                        }
+                      }
+                    },
+                    "capabilities": {
+                      "type": "object",
+                      "properties": {
+                        "drop": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "default": "ALL"
+                          },
+                          "default": [
+                            "ALL"
+                          ]
+                        }
+                      }
+                    },
+                    "readOnlyRootFilesystem": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                },
+                "resources": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "volumeMounts": {
+                  "description": "Volume mounts for webhook patch containers",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "volumes": {
+                  "description": "Volumes for webhook patch pod",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                }
+              }
+            },
+            "patch": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "image": {
+                  "type": "object",
+                  "properties": {
+                    "image": {
+                      "type": "string",
+                      "default": "ingress-nginx/kube-webhook-certgen"
+                    },
+                    "tag": {
+                      "type": "string",
+                      "default": "v1.6.9"
+                    },
+                    "digest": {
+                      "type": "string",
+                      "default": "sha256:01038e7de14b78d702d2849c3aad72fd25903c4765af63cf16aa3398f5d5f2dd"
+                    },
+                    "pullPolicy": {
+                      "type": "string",
+                      "default": "IfNotPresent"
+                    }
+                  }
+                },
+                "priorityClassName": {
+                  "description": "Provide a priority class name to the webhook patching job",
+                  "type": "string",
+                  "default": ""
+                },
+                "runtimeClassName": {
+                  "description": "Instruct the kubelet to use the named RuntimeClass to run the pod",
+                  "type": "string",
+                  "default": ""
+                },
+                "podAnnotations": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "networkPolicy": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "description": "Enable 'networkPolicy' or not",
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                },
+                "nodeSelector": {
+                  "type": "object",
+                  "properties": {
+                    "kubernetes.io/os": {
+                      "type": "string",
+                      "default": "linux"
+                    }
+                  }
+                },
+                "tolerations": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "labels": {
+                  "description": "Labels to be added to patch job resources",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "securityContext": {
+                  "description": "Security context for secret creation & webhook patch pods",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "rbac": {
+                  "description": "Admission webhook patch job RBAC",
+                  "type": "object",
+                  "properties": {
+                    "create": {
+                      "description": "Create RBAC or not",
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                },
+                "serviceAccount": {
+                  "description": "Admission webhook patch job service account",
+                  "type": "object",
+                  "properties": {
+                    "create": {
+                      "description": "Create a service account or not",
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "name": {
+                      "description": "Custom service account name",
+                      "type": "string",
+                      "default": ""
+                    },
+                    "automountServiceAccountToken": {
+                      "description": "Auto-mount service account token or not",
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              }
+            },
+            "certManager": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "rootCert": {
+                  "type": "object",
+                  "properties": {
+                    "duration": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "revisionHistoryLimit": {
+                      "description": "Revision history limit of the root certificate.",
+                      "type": "integer",
+                      "default": 0
+                    }
+                  }
+                },
+                "admissionCert": {
+                  "type": "object",
+                  "properties": {
+                    "duration": {
+                      "type": "string",
+                      "default": ""
+                    },
+                    "revisionHistoryLimit": {
+                      "description": "Revision history limit of the webhook certificate.",
+                      "type": "integer",
+                      "default": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "port": {
+              "type": "integer",
+              "default": 10254
+            },
+            "portName": {
+              "type": "string",
+              "default": "metrics"
+            },
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "service": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "description": "Enable the metrics service or not.",
+                  "type": "boolean",
+                  "default": true
+                },
+                "annotations": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "labels": {
+                  "description": "Labels to be added to the metrics service resource",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "externalIPs": {
+                  "description": "List of IP addresses at which the stats-exporter service is available",
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "loadBalancerSourceRanges": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "servicePort": {
+                  "type": "integer",
+                  "default": 10254
+                },
+                "type": {
+                  "type": "string",
+                  "default": "ClusterIP"
+                }
+              }
+            },
+            "serviceMonitor": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "additionalLabels": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "annotations": {
+                  "description": "Annotations to be added to the ServiceMonitor.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "namespace": {
+                  "type": "string",
+                  "default": ""
+                },
+                "namespaceSelector": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "scrapeInterval": {
+                  "type": "string",
+                  "default": "30s"
+                },
+                "scrapeTimeout": {
+                  "description": "Timeout after which the scrape is ended. Not being set if empty and therefore defaults to the global Prometheus scrape timeout.",
+                  "type": "string",
+                  "default": ""
+                },
+                "targetLabels": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "relabelings": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "metricRelabelings": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                },
+                "labelLimit": {
+                  "description": "Per-scrape limit on number of labels that will be accepted for a sample.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "labelNameLengthLimit": {
+                  "description": "Per-scrape limit on length of labels name that will be accepted for a sample.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "labelValueLengthLimit": {
+                  "description": "Per-scrape limit on length of labels value that will be accepted for a sample.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "sampleLimit": {
+                  "description": "Defines a per-scrape limit on the number of scraped samples that will be accepted.",
+                  "type": "integer",
+                  "default": 0
+                },
+                "targetLimit": {
+                  "description": "Defines a limit on the number of scraped targets that will be accepted.",
+                  "type": "integer",
+                  "default": 0
+                }
+              }
+            },
+            "prometheusRule": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "additionalLabels": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "annotations": {
+                  "description": "Annotations to be added to the PrometheusRule.",
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {},
+                  "default": []
+                }
+              }
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "properties": {
+            "preStop": {
+              "type": "object",
+              "properties": {
+                "exec": {
+                  "type": "object",
+                  "properties": {
+                    "command": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "default": "/wait-shutdown"
+                      },
+                      "default": [
+                        "/wait-shutdown"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "priorityClassName": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "revisionHistoryLimit": {
+      "description": "Rollback limit",
+      "type": "integer",
+      "default": 10
+    },
+    "defaultBackend": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "name": {
+          "type": "string",
+          "default": "defaultbackend"
+        },
+        "image": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "type": "string",
+              "default": "defaultbackend-amd64"
+            },
+            "tag": {
+              "type": "string",
+              "default": "1.5"
+            },
+            "pullPolicy": {
+              "type": "string",
+              "default": "IfNotPresent"
+            },
+            "runAsNonRoot": {
+              "type": "boolean",
+              "default": true
+            },
+            "runAsUser": {
+              "type": "integer",
+              "default": 65534
+            },
+            "runAsGroup": {
+              "type": "integer",
+              "default": 65534
+            },
+            "allowPrivilegeEscalation": {
+              "type": "boolean",
+              "default": false
+            },
+            "seccompProfile": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "default": "RuntimeDefault"
+                }
+              }
+            },
+            "readOnlyRootFilesystem": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "extraArgs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "serviceAccount": {
+          "type": "object",
+          "properties": {
+            "create": {
+              "type": "boolean",
+              "default": true
+            },
+            "name": {
+              "type": "string",
+              "default": ""
+            },
+            "automountServiceAccountToken": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "extraEnvs": {
+          "description": "Additional environment variables to set for defaultBackend pods",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "port": {
+          "type": "integer",
+          "default": 8080
+        },
+        "livenessProbe": {
+          "type": "object",
+          "properties": {
+            "failureThreshold": {
+              "type": "integer",
+              "default": 3
+            },
+            "initialDelaySeconds": {
+              "type": "integer",
+              "default": 30
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "default": 10
+            },
+            "successThreshold": {
+              "type": "integer",
+              "default": 1
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "default": 5
+            }
+          }
+        },
+        "readinessProbe": {
+          "type": "object",
+          "properties": {
+            "failureThreshold": {
+              "type": "integer",
+              "default": 6
+            },
+            "initialDelaySeconds": {
+              "type": "integer",
+              "default": 0
+            },
+            "periodSeconds": {
+              "type": "integer",
+              "default": 5
+            },
+            "successThreshold": {
+              "type": "integer",
+              "default": 1
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "default": 5
+            }
+          }
+        },
+        "updateStrategy": {
+          "description": "The update strategy to apply to the Deployment or DaemonSet",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "minReadySeconds": {
+          "description": "`minReadySeconds` to avoid killing pods before we are ready",
+          "type": "integer",
+          "default": 0
+        },
+        "tolerations": {
+          "description": "Node tolerations for server scheduling to nodes with taints",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "affinity": {
+          "description": "Affinity and anti-affinity rules for server scheduling to nodes",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "topologySpreadConstraints": {
+          "description": "Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in.",
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "podSecurityContext": {
+          "description": "Security context for default backend pods",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "containerSecurityContext": {
+          "description": "Security context for default backend containers",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "podLabels": {
+          "description": "Labels to add to the pod container metadata",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "nodeSelector": {
+          "description": "Node labels for default backend pod assignment",
+          "type": "object",
+          "properties": {
+            "kubernetes.io/os": {
+              "type": "string",
+              "default": "linux"
+            }
+          }
+        },
+        "podAnnotations": {
+          "description": "Annotations to be added to default backend pods",
+          "type": "object",
+          "additionalProperties": true
+        },
+        "replicaCount": {
+          "type": "integer",
+          "default": 1
+        },
+        "minAvailable": {
+          "description": "Minimum available pods set in PodDisruptionBudget.",
+          "type": "integer",
+          "default": 1
+        },
+        "unhealthyPodEvictionPolicy": {
+          "description": "Maximum unavailable pods set in PodDisruptionBudget. If set, 'minAvailable' is ignored. Eviction policy for unhealthy pods guarded by PodDisruptionBudget.",
+          "type": "string",
+          "default": ""
+        },
+        "resources": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "extraVolumeMounts": {
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraVolumes": {
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "extraConfigMaps": {
+          "type": "array",
+          "items": {},
+          "default": []
+        },
+        "autoscaling": {
+          "type": "object",
+          "properties": {
+            "annotations": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "minReplicas": {
+              "type": "integer",
+              "default": 1
+            },
+            "maxReplicas": {
+              "type": "integer",
+              "default": 2
+            },
+            "targetCPUUtilizationPercentage": {
+              "type": "integer",
+              "default": 50
+            },
+            "targetMemoryUtilizationPercentage": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        },
+        "networkPolicy": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable 'networkPolicy' or not",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "service": {
+          "type": "object",
+          "properties": {
+            "annotations": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "clusterIPs": {
+              "description": "Pre-defined cluster internal IP addresses of the default backend service. Take care of collisions with existing services.",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "externalIPs": {
+              "description": "List of IP addresses at which the default backend service is available",
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "loadBalancerSourceRanges": {
+              "type": "array",
+              "items": {},
+              "default": []
+            },
+            "servicePort": {
+              "type": "integer",
+              "default": 80
+            },
+            "type": {
+              "type": "string",
+              "default": "ClusterIP"
+            }
+          }
+        },
+        "priorityClassName": {
+          "type": "string",
+          "default": ""
+        },
+        "runtimeClassName": {
+          "description": "Instruct the kubelet to use the named RuntimeClass to run the pod",
+          "type": "string",
+          "default": ""
+        },
+        "labels": {
+          "description": "Labels to be added to the default backend resources",
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "rbac": {
+      "type": "object",
+      "properties": {
+        "create": {
+          "type": "boolean",
+          "default": true
+        },
+        "scope": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "serviceAccount": {
+      "type": "object",
+      "properties": {
+        "create": {
+          "type": "boolean",
+          "default": true
+        },
+        "name": {
+          "type": "string",
+          "default": ""
+        },
+        "automountServiceAccountToken": {
+          "type": "boolean",
+          "default": true
+        },
+        "annotations": {
+          "description": "Annotations for the controller service account",
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "description": "Optional array of imagePullSecrets containing private registry credentials",
+      "type": "array",
+      "items": {},
+      "default": []
+    },
+    "tcp": {
+      "description": "TCP service key-value pairs",
+      "type": "object",
+      "additionalProperties": true
+    },
+    "udp": {
+      "description": "UDP service key-value pairs",
+      "type": "object",
+      "additionalProperties": true
+    },
+    "portNamePrefix": {
+      "description": "Prefix for TCP and UDP ports names in ingress controller service",
+      "type": "string",
+      "default": ""
+    },
+    "dhParam": {
+      "description": "(string) A base64-encoded Diffie-Hellman parameter.",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ingress-nginx"
+}

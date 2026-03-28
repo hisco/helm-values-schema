@@ -1,0 +1,49 @@
+{
+  "name": "helm-values-schema",
+  "version": "1.0.0",
+  "description": "Generate JSON Schema (draft-07) from Helm chart values.yaml files with helm-docs comment support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "helm-values-schema": "dist/cli/index.js"
+  },
+  "files": [
+    "dist/",
+    "!dist/__tests__/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "chalk": "^4.1.2",
+    "commander": "^11.0.0",
+    "ora": "^5.4.1",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "helm",
+    "kubernetes",
+    "json-schema",
+    "values.yaml",
+    "helm-docs",
+    "schema-generator"
+  ],
+  "license": "MIT"
+}
